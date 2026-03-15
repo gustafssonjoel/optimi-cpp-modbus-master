@@ -1,6 +1,7 @@
-#include "modbus/optimi_modbus_tcp_master.hpp"
+#include "optimi_modbus_tcp_master.hpp"
 #include "optimi/logger/logger.hpp"
 
+#include <filesystem>
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -19,11 +20,41 @@ std::string joinRegisters(const std::vector<uint16_t>& values) {
     return stream.str();
 }
 
+std::string resolveConfigPath(const std::string& inputPath) {
+    namespace fs = std::filesystem;
+
+    if (fs::exists(inputPath)) {
+        return inputPath;
+    }
+
+    const fs::path fromBuild = fs::path("..") / inputPath;
+    if (fs::exists(fromBuild)) {
+        return fromBuild.string();
+    }
+
+    return inputPath;
+}
+
 } // namespace
 
+// Usage:
+//   ./modbus_example [master_config] [logger_config]
+//
+//   master_config  Path to the Modbus master JSON config file.
+//                  Defaults to "examples/master_config.json".
+//                  Resolved relative to the project root or the build/ directory.
+//
+//   logger_config  Path to the optimi-cpp-logger JSON config file.
+//                  Defaults to "examples/logger_config.json".
+//                  Resolved relative to the project root or the build/ directory.
+//
+// Examples:
+//   ./build/modbus_example
+//   ./build/modbus_example examples/master_config.json examples/logger_config.json
+//   ./build/modbus_example /absolute/path/to/master.json /absolute/path/to/logger.json
 int main(int argc, char** argv) {
-    const std::string configPath = (argc > 1) ? argv[1] : "examples/master_config.json";
-    const std::string loggerConfigPath = (argc > 2) ? argv[2] : "examples/logger_config.json";
+    const std::string configPath = resolveConfigPath((argc > 1) ? argv[1] : "examples/master_config.json");
+    const std::string loggerConfigPath = resolveConfigPath((argc > 2) ? argv[2] : "examples/logger_config.json");
 
     auto& logger = optimi::logger::Logger::instance();
     logger.shutdown();
