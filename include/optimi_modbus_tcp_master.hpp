@@ -5,23 +5,14 @@
 #include <string>
 #include <vector>
 
+#include "optimi_modibus_master_config.hpp"
+
 namespace modbus {
 
 class ModbusException : public std::runtime_error {
 public:
     explicit ModbusException(const std::string& message);
 };
-
-struct ModbusMasterConfig {
-    std::string host = "127.0.0.1";
-    uint16_t port = 502;
-    uint8_t unitId = 1;
-    int timeoutMs = 1500;
-    bool keepAlive = false;
-};
-
-ModbusMasterConfig parseModbusMasterConfigJson(const std::string& jsonText);
-ModbusMasterConfig loadModbusMasterConfigFromFile(const std::string& filePath);
 
 class OptimiModbusTcpMaster {
 public:

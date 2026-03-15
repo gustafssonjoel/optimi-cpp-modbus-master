@@ -15,6 +15,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(optimi_cpp_logger)
 
 add_library(modbus_tcp_master
+    src/optimi_modibus_master_config.cpp
     src/optimi_modbus_tcp_master.cpp
 )
 
