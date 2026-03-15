@@ -93,7 +93,7 @@ Logger implementation: `https://github.com/gustafssonjoel/optimi-cpp-logger`
 ## Library usage
 
 ```cpp
-#include "modbus/modbus_tcp_master.hpp"
+#include "modbus/optimi_modbus_tcp_master.hpp"
 
 modbus::OptimiModbusTcpMaster master("192.168.1.100", 502, 1, 1500);
 master.connect();
