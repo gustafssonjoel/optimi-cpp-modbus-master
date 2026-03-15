@@ -1,0 +1,10 @@
+{
+  "log_file_path": "./logs/modbus_example.log",
+  "min_level": "info",
+  "console_min_level": "info",
+  "console_color": true,
+  "show_thread_id": true,
+  "auto_flush": true,
+  "append": true,
+  "daily_rotation": false
+}

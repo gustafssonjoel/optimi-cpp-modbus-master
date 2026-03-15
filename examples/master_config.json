@@ -1,0 +1,7 @@
+{
+  "host": "modbus.pult.online",
+  "port": 502,
+  "unitId": 1,
+  "timeoutMs": 1500,
+  "keepAlive": true
+}
