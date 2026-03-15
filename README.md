@@ -19,17 +19,14 @@ cmake -S . -B build
 cmake --build build
 ```
 
-### Build script
+### Clean rebuild script
 
 ```bash
-./scripts/build.sh build
-./scripts/build.sh clean
-./scripts/build.sh rebuild
+./scripts/rebuild.sh
 ```
 
 Optional environment variables:
 
-- `BUILD_DIR` (default: `build`)
 - `BUILD_TYPE` (default: `Release`)
 - `JOBS` (default: auto-detected)
 
